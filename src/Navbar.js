@@ -1,13 +1,22 @@
 import React, { useRef, useEffect,useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import image from './shopping-cart_5566360.png';
-import { FaBars, FaTimes, FaShoppingCart,FaChevronUp, FaChevronDown } from 'react-icons/fa';
+import { FaBars, FaTimes, FaShoppingCart,FaChevronUp, FaChevronDown, FaSearch, FaUser } from 'react-icons/fa';
 import Faqs from './FaqPopup';
 
-const Navbar = ({ searchTerm, setSearchTerm, cartCount, categoryData }) => {
-  const [menuopen, setmenuopen] = useState(false);
+const Navbar = ({ searchTerm, setSearchTerm, cartCount }) => {
+  const [menuOpen, setMenuOpen] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [selected, setSeleted] = useState(null);
+  const [searchBar, setSearchBar] = useState(false);
+  const [categories, setCategoryData] = useState([]);
+
+useEffect(() => {
+  fetch('http://localhost:8000/api/categories/')
+  .then(response => response.json())
+  .then(data => setCategoryData(data))
+  .catch(error => console.error(error))
+}, [])  
   const dropDown = useRef(null);
   // For Faqs
   const [showFaq, setShowFaq] = useState(false);
@@ -20,6 +29,8 @@ const Navbar = ({ searchTerm, setSearchTerm, cartCount, categoryData }) => {
     setIsOpen(false); //closes dropdown on click
   };
   const handleFaqClick = () => {
+    // closes drop down menu
+    setMenuOpen(false)
     const rect = faqButtonRef.current.getBoundingClientRect();
     setFaqPosition({
       top: rect.bottom + window.scrollY,
@@ -39,78 +50,104 @@ const Navbar = ({ searchTerm, setSearchTerm, cartCount, categoryData }) => {
   }, []);
 
   return (
-    <header className='flex bg-black text-white items-center flex-wrap justify-between fixed w-full z-50 gap-8 px-6 py-2 md:px-10'>
-      {/* Logo */}
-      <img src={image} alt="Logo" className='w-20 h-15 md:ml-20 rounded py-2' />
+    <>
+    <header className="flex  bg-black text-white items-center justify-between font-sans fixed w-full z-50 px-4  md:py-0 md:px-10">
+ <div className="flex items-center space-x-2 ml-1 md:ml-11">
+  <img src={image} alt="Logo" className="w-12 h-16 object-contain" />
+  <div className="leading-tight font-header">
+    <p className="text-xs text-white mb-[-6px] ">The</p>
+    <p className="text-lg font-semibold text-white">FreshCart</p>
+  </div>
+</div>
 
-      {/* Mobile menu toggle button */}
-      <button className='md:hidden text-2xl ml-30' onClick={() => setmenuopen(!menuopen)}>
-        {menuopen ? <FaTimes /> : <FaBars />}
+  {/* Nav Links Container */}
+  <div
+  className={`${
+    menuOpen
+      ? 'flex flex-col space-y-4 px-6 py-4 bg-black w-full absolute top-full left-0 z-40 lg:static lg:flex-row lg:space-y-0 lg:p-0'
+      : 'hidden lg:flex'
+  } flex-col lg:flex-row lg:items-center lg:justify-between lg:space-x-6 lg:mx-10`}>
+
+     <div  className='flex flex-col md:ml-16 lg:flex-row lg:space-x-5 xl:ml-40'>
+
+    <NavLink exact to="/" onClick={() => setMenuOpen(false)} activeClassName="text-red-500">
+      Home
+    </NavLink>
+    <NavLink to="/aboutus" onClick={() => setMenuOpen(false)} activeClassName="text-red-500">
+      About
+    </NavLink>
+    {/* Categories Dropdown */}
+    <div ref={dropDown} className="relative">
+      <button onClick={toggleDropDown} className="flex gap-1 items-center">
+        {selected || 'Categories'}
+        {isOpen ? <FaChevronUp /> : <FaChevronDown />}
       </button>
-   
-      {/* Navbar Links */}
-      <div
-        className={`${
-          menuopen ? 'flex' : 'hidden'
-        } flex-col md:flex md:flex-row md:space-x-16 text-lg font-medium absolute md:static top-44 left-0 w-full md:w-auto bg-black md:bg-transparent px-6 md:px-3 transition-all duration-300 ease-in-out`}
-      >
-        <NavLink exact to="/" onClick={() => setmenuopen(false)} activeClassName="text-red-500" className="text-white">Home</NavLink>
-        <NavLink to="/aboutus" onClick={() => setmenuopen(false)} className="text-white" activeClassName="text-red-500">About</NavLink>
-        <NavLink to="/contactus" onClick={() => setmenuopen(false)} className="text-white" activeClassName="text-red-500">Contact</NavLink>
-        <div ref={dropDown}>
-       <button onClick={toggleDropDown} className='text-xl flex gap-1 items-center'>
-       {selected || 'Categories'}
-       {isOpen ?  <FaChevronUp /> : <FaChevronDown />}
-       </button>
       {isOpen && (
-      <ul className='absolute bg-black rounded-md z-50 mt-2'>
-          {Object.keys(categoryData).map((category) => (
-            <li key={category} className='bg-white p-1 cursor-pointer text-black m-4 rounded-md'>
-              <NavLink  
-                to={`/category/${category}`}
+        <ul className="absolute text-white bg-black rounded-md mt-2 shadow-lg p-2 w-48 z-50">
+          {categories.map((category) => (
+            <li key={category.id} className="p-1 cursor-pointer rounded">
+              <NavLink
+                to={`/products/${category.slug}`}
                 onClick={handleOptionClick}
-                activeClassName="text-red-500" 
+                activeClassName="text-red-500"
               >
-                {category.replace(/_/g, ' ')} Products
+                {category.name}
               </NavLink>
             </li>
-            
-          ))        
-}
-      </ul>
-     )}
-     </div>
-     <div>
-     <button ref={faqButtonRef}
-       onClick={handleFaqClick} className='text-xl'
-       >FAQ</button>
-      </div>
-      </div>
-      <Faqs isOpen={showFaq} onClose={() => setShowFaq(false)} position={faqPosition}/>
-      {/* Right section with search bar and cart icon */}
-      <div className="md:mr-20 flex items-center md:gap-4">
-        <input
-          type="text"
-          placeholder="Search..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          className="w-64 px-6 py-2 rounded-full text-black focus:outline-none"
-        />
+          ))}
+        </ul>
+      )}
+    </div>
 
-        <NavLink
-          to="/login"
-          onClick={() => setmenuopen(false)}
-          className="animated-button px-5 py-2 uppercase tracking-wider font-medium ml-5 md:ml-20"
-        >
-          Login
-        </NavLink>
-
-        <NavLink to="/cart" className="text-white text-4xl flex gap-2 ml-5">
-          <FaShoppingCart/><sup>{cartCount}</sup>
-        </NavLink>
-
-      </div>
-    </header>
+    {/* FAQ Button */}
+    <button
+      ref={faqButtonRef}
+      onClick={handleFaqClick}
+      className=" text-left"
+    >
+      FAQ
+    </button>
+     <NavLink to="/contactus" onClick={() => setMenuOpen(false)} activeClassName="text-red-500">
+      Contact
+    </NavLink>
+    </div>
+    </div>  
+  {/* FAQ Modal */}
+  <Faqs isOpen={showFaq} onClose={() => setShowFaq(false)} position={faqPosition} />
+    <div className='flex gap-4 ml-24 md:mr-[-24px] md:space-x-3 '>   
+       {searchBar ? <FaTimes className='text-white mt-2 md:mt-3 text-xl ' onClick={() => setSearchBar(false)}/>: 
+       <FaSearch className='text-white mt-2 md:mt-3 text-xl' onClick={() => setSearchBar(!searchBar)}/>}
+      <NavLink to="/cart" className="text-white  text-xl flex items-center gap-1">
+      <FaShoppingCart />
+      <sup>{cartCount}</sup>
+      </NavLink>
+      <button className="lg:hidden text-2xl text-white ml-auto" onClick={() => setMenuOpen(!menuOpen)}>
+      {menuOpen ? <FaTimes /> : <FaBars />}
+      </button>
+       <NavLink
+      to="/login"
+      onClick={() => setMenuOpen(false)}
+      className="py-2 w-24 text-xl "
+    >
+      <FaUser/>
+    </NavLink>
+    
+  </div>
+</header>
+ 
+  {searchBar && (
+  <div className="fixed inset-0 bg-black bg-opacity-50 z-10 flex items-center justify-center ">
+    <input
+      type="text"
+      placeholder="Search..."
+      value={searchTerm}
+      onChange={(e) => setSearchTerm(e.target.value)}
+      className="w-[70vw] px-4 py-6 rounded-full    bg-white  focus:outline-none"
+      autoFocus
+    />
+    </div>
+  )}
+    </>
     
   );
 }
