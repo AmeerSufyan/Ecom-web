@@ -1,0 +1,33 @@
+{
+  "files": {
+    "main.css": "/Ecom-web/static/css/main.d0d838c7.css",
+    "main.js": "/Ecom-web/static/js/main.bf67cc54.js",
+    "static/js/453.ca19cecc.chunk.js": "/Ecom-web/static/js/453.ca19cecc.chunk.js",
+    "static/media/ecommerce_videos.mp4": "/Ecom-web/static/media/ecommerce_videos.474084e6b24c12076366.mp4",
+    "static/media/cartvideo.mp4": "/Ecom-web/static/media/cartvideo.3af2da1475fb6a7d8cac.mp4",
+    "static/media/grocerystore.jpg": "/Ecom-web/static/media/grocerystore.1c3b822613498f006514.jpg",
+    "static/media/aboutus.avif": "/Ecom-web/static/media/aboutus.6eecc4e185aecfd3c19f.avif",
+    "static/media/shopping-cart_5566360.png": "/Ecom-web/static/media/shopping-cart_5566360.d7c64b3869413e1084d3.png",
+    "static/media/kabab.jpeg": "/Ecom-web/static/media/kabab.9e3d140e0134ed5c9c58.jpeg",
+    "static/media/spreads.jpeg": "/Ecom-web/static/media/spreads.5763dfd8c8abe4f35976.jpeg",
+    "static/media/cook-paste.jpeg": "/Ecom-web/static/media/cook-paste.3e8d591740d9a037a667.jpeg",
+    "static/media/skincare.jpeg": "/Ecom-web/static/media/skincare.233f86767ece8809a189.jpeg",
+    "static/media/contact.jpg": "/Ecom-web/static/media/contact.3e7389a3a0969a492f82.jpg",
+    "static/media/crockery.jpeg": "/Ecom-web/static/media/crockery.0f812b78d9a296cc4b28.jpeg",
+    "static/media/commitment.jpeg": "/Ecom-web/static/media/commitment.6ca939f82c9c23567fe7.jpeg",
+    "static/media/roohafza.jpeg": "/Ecom-web/static/media/roohafza.b215d2c188900986414d.jpeg",
+    "static/media/vision.jpeg": "/Ecom-web/static/media/vision.b97a0e6dc8d60859f35c.jpeg",
+    "static/media/slick.svg": "/Ecom-web/static/media/slick.2630a3e3eab21c607e21.svg",
+    "static/media/slick.eot": "/Ecom-web/static/media/slick.a4e97f5a2a64f0ab1323.eot",
+    "static/media/slick.ttf": "/Ecom-web/static/media/slick.c94f7671dcc99dce43e2.ttf",
+    "static/media/slick.woff": "/Ecom-web/static/media/slick.295183786cd8a1389865.woff",
+    "index.html": "/Ecom-web/index.html",
+    "main.d0d838c7.css.map": "/Ecom-web/static/css/main.d0d838c7.css.map",
+    "main.bf67cc54.js.map": "/Ecom-web/static/js/main.bf67cc54.js.map",
+    "453.ca19cecc.chunk.js.map": "/Ecom-web/static/js/453.ca19cecc.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.d0d838c7.css",
+    "static/js/main.bf67cc54.js"
+  ]
+}
